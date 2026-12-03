@@ -43,7 +43,7 @@ leastCommon dict x = do
 
 
 main = do
-    let file = "day1Input.txt"
+    let file = "input/day1Input.txt"
     contents <- readFile file
     let nums = map readInt $ lines contents
     print $ product $ mostCommon (appearances nums) 3

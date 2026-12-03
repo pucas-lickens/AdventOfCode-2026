@@ -37,7 +37,7 @@ def leastCommonIds(ids, numLeastCommon):
 
 def Main():
     input = []
-    with open("day1Input.txt", 'r') as infile:
+    with open("input/day1Input.txt", 'r') as infile:
         for line in infile:
             input.append(int(line.strip()))
     ids = mostCommonIds(input, 3)
