@@ -77,6 +77,7 @@ def Main():
                 inputString = line
     print(f"Total program distance: {programLength("r" + inputString)}")
     maxString = maximizeLength(inputString)
+    print(maxString)
     print(f"Maximal program distance: {programLength("r" + maxString)}")
 
 if __name__ == "__main__":
