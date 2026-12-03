@@ -1,3 +1,4 @@
+import Data.List (sortBy)
 import Data.Map (Map)
 import qualified Data.Map as Map
 
@@ -14,32 +15,18 @@ appearances (id : abc) = do let rest = appearances abc
                                 then Map.insert id 1 rest
                                 else Map.adjust addOne id rest
 
-keyOfMaximalValue :: [(Int, Int)] -> (Int, Int)
-keyOfMaximalValue [] = (0, 0)
-keyOfMaximalValue ((key, value) : abc) = do let (maxKey, maxValue) = keyOfMaximalValue abc
-                                            if value > maxValue
-                                                then (key, value)
-                                                else (maxKey, maxValue)
-
-keyOfMinimalValue :: [(Int, Int)] -> (Int, Int)
-keyOfMinimalValue ((key, value) : []) = (key, value)
-keyOfMinimalValue ((key, value) : abc) = do let (minKey, minValue) = keyOfMinimalValue abc
-                                            if value < minValue
-                                                then (key, value)
-                                                else (minKey, minValue)
+valueSort :: (Int, Int) -> (Int, Int) -> Ordering
+valueSort (aKey, aVal) (bKey, bVal)
+    | aVal > bVal = GT
+    | aVal < bVal = LT
+    | aVal == bVal = EQ
 
 
 mostCommon :: Map Int Int -> Int -> [Int]
-mostCommon dict 0 = []
-mostCommon dict x = do 
-    let (maxKey, maxValue) = keyOfMaximalValue $ Map.toList dict
-    maxKey : mostCommon (Map.delete maxKey dict) (x - 1)
+mostCommon dict x = map fst $ take x $ reverse $ sortBy valueSort $ Map.toList dict
 
 leastCommon :: Map Int Int -> Int -> [Int]
-leastCommon dict 0 = []
-leastCommon dict x = do 
-    let (minKey, minValue) = keyOfMinimalValue $ Map.toList dict
-    minKey : leastCommon (Map.delete minKey dict) (x - 1)
+leastCommon dict x = map fst $ take x $ sortBy valueSort $ Map.toList dict
 
 
 main = do
