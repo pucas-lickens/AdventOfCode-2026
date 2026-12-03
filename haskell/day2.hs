@@ -1,6 +1,5 @@
 import Data.List (sortBy)
 
-
 colorValue :: Char -> Int
 colorValue 'r' = 0
 colorValue 'o' = 1
@@ -29,7 +28,6 @@ colorSort x y
     | colorWeight x > colorWeight y = LT
     | colorWeight x == colorWeight y = EQ
 
-
 colorDistance :: Char -> Char -> Int
 colorDistance x y = do
     let dist = colorValue y - colorValue x
@@ -40,7 +38,6 @@ colorDistance x y = do
 programDistance :: [Char] -> Int
 programDistance (a : []) = 0
 programDistance (x : y : rest) = (colorDistance x y) + (programDistance $ y : rest)
-
 
 main = do
     let file = "input/day2Input.txt"
