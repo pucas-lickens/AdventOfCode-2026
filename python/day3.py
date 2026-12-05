@@ -9,6 +9,8 @@ def countSquares(field):
     squares = 0
     for y in range(len(field)-1):
         for x in range(len(field[0])-1):
+            if field[x][y] != '#':
+                continue
             maxSize = min(len(field[0])-x-1, len(field)-y-1)
             for size in range(maxSize, 0, -1):
                 squares += checkSquare(field, x, y, size, 0)
@@ -18,6 +20,8 @@ def countSquaresWithRotation(field):
     squares = 0
     for y in range(len(field)-1):
         for x in range(len(field[0])-1):
+            if field[x][y] != '#':
+                continue
             maxSize = len(field)-y-1
             for size in range(maxSize, 0, -1):
                 for k in range(1, size+1):
